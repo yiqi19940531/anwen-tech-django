@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}注册成功 - 安稳科技{% endblock %}
+
+{% block content %}
+<section class="py-5" style="padding-top:100px !important;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 text-center">
+                <div class="card card-tech">
+                    <div class="card-body p-5">
+                        <div class="mb-4">
+                            <i class="bi bi-check-circle text-success" style="font-size:5rem"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">注册成功!</h2>
+                        <p class="text-muted mb-4">
+                            {% if username %}
+                            恭喜，用户 <strong>{{ username }}</strong> 已注册成功。
+                            {% else %}
+                            您的账户已创建成功。
+                            {% endif %}
+                        </p>
+                        <div class="d-flex justify-content-center gap-3">
+                            {% if username %}
+                            <a href="{% url 'profile' username %}" class="btn btn-tech-primary">
+                                <i class="bi bi-person me-1"></i>查看资料
+                            </a>
+                            {% endif %}
+                            <a href="{% url 'home' %}" class="btn btn-tech-outline">
+                                <i class="bi bi-house me-1"></i>返回首页
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

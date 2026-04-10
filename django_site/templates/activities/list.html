@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}活动管理 - 安稳科技{% endblock %}
+{% block nav_activities %}active{% endblock %}
+
+{% block content %}
+<section class="page-header-simple">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="page-title mb-0"><i class="bi bi-calendar-event me-2"></i>活动管理</h1>
+                <p class="text-muted mb-0 mt-1">共 {{ activities|length }} 个活动</p>
+            </div>
+            <a href="{% url 'activity_create' %}" class="btn btn-tech-primary">
+                <i class="bi bi-plus-circle me-1"></i>新建活动
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        {% if activities %}
+        <div class="card card-tech">
+            <div class="table-responsive">
+                <table class="table table-tech mb-0">
+                    <thead>
+                        <tr>
+                            <th>活动名称</th>
+                            <th>时间</th>
+                            <th>地点</th>
+                            <th>经费</th>
+                            <th>负责人</th>
+                            <th>状态</th>
+                            <th class="text-end">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for act in activities %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'activity_detail' act.pk %}" class="fw-semibold text-decoration-none">{{ act.name }}</a>
+                            </td>
+                            <td class="text-nowrap small">
+                                {{ act.start_time|date:"m-d H:i" }} ~ {{ act.end_time|date:"m-d H:i" }}
+                            </td>
+                            <td>{{ act.location|default:"-" }}</td>
+                            <td class="text-primary fw-semibold">{{ act.budget }}</td>
+                            <td>{{ act.organizer|default:"-" }}</td>
+                            <td><span class="badge bg-{{ act.status_color }}">{{ act.status_label }}</span></td>
+                            <td class="text-end text-nowrap">
+                                <a href="{% url 'activity_detail' act.pk %}" class="btn btn-sm btn-tech-outline me-1" title="查看"><i class="bi bi-eye"></i></a>
+                                <a href="{% url 'activity_update' act.pk %}" class="btn btn-sm btn-tech-outline me-1" title="编辑"><i class="bi bi-pencil"></i></a>
+                                <form method="post" action="{% url 'activity_delete' act.pk %}" class="d-inline" onsubmit="return confirm('确定要删除该活动吗?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="删除"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x text-muted" style="font-size:4rem"></i>
+            <p class="text-muted mt-3">暂无活动</p>
+            <a href="{% url 'activity_create' %}" class="btn btn-tech-primary mt-2">
+                <i class="bi bi-plus-circle me-1"></i>创建第一个活动
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

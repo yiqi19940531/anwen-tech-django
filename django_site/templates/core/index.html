@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}安稳科技 - 云原生与AIOps专家{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-tech" style="background-image: url('{% static 'images/hero-bg.jpg' %}');">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-hero">
+            <div class="col-lg-8">
+                <h1 class="hero-title animate-fade-in">
+                    {% if info %}{{ info.name }}{% else %}安稳科技有限公司{% endif %}
+                </h1>
+                <p class="hero-subtitle animate-fade-in-delay">
+                    {% if info %}{{ info.intro }}{% else %}专注云原生与AIOps落地，用工程能力为客户创造长期价值。{% endif %}
+                </p>
+                <div class="hero-actions animate-fade-in-delay-2">
+                    <a href="{% url 'services' %}" class="btn btn-tech-primary btn-lg me-3">
+                        <i class="bi bi-arrow-right-circle me-2"></i>了解我们的服务
+                    </a>
+                    <a href="{% url 'about' %}" class="btn btn-tech-outline btn-lg">
+                        <i class="bi bi-building me-2"></i>关于我们
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">服务客户</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">技术专家</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">年行业经验</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">客户满意度</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="py-5 section-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">主营业务</h2>
+            <p class="section-subtitle">我们提供全方位的云原生技术服务</p>
+        </div>
+        <div class="row g-4">
+            {% for svc in services %}
+            <div class="col-md-4">
+                <div class="card card-tech card-hover h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="service-icon mb-3">
+                            <i class="bi {{ svc.icon_class }}"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">{{ svc.title }}</h5>
+                        <p class="card-text text-muted">{{ svc.description|truncatewords:20 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'services' %}" class="btn btn-tech-outline">查看全部服务 <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">新闻动态</h2>
+            <p class="section-subtitle">了解安稳科技的最新动态</p>
+        </div>
+        <div class="row g-4">
+            {% for news in news_list %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-tech card-hover h-100">
+                    <div class="card-body">
+                        <div class="news-date mb-2">
+                            <i class="bi bi-calendar3 me-1"></i>{{ news.date|date:"Y-m-d" }}
+                        </div>
+                        <h6 class="card-title">
+                            <a href="{% url 'news_detail' news.pk %}" class="text-decoration-none text-dark">{{ news.title }}</a>
+                        </h6>
+                        <p class="card-text text-muted small">{{ news.content|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="{% url 'news_detail' news.pk %}" class="btn btn-sm btn-tech-outline">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'news_list' %}" class="btn btn-tech-outline">查看全部新闻 <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

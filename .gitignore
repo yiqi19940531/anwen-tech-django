@@ -1,0 +1,77 @@
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+### Python 虚拟环境 ###
+django_site_venv/
+venv/
+.env/
+.venv/
+ENV/
+
+### Django ###
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.pot
+*.pyc
+
+### IDE ###
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+*.swp
+*.swo
+
+### AI 工具配置 ###
+.lingma/
+.qoder/
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+### Windows ###
+Thumbs.db
+Desktop.ini
+
+### Linux ###
+*~
+
+### Office 临时文件 ###
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+### 日志文件 ###
+logs/
+
+### 备份文件 ###
+*.tar.gz
+*.zip
+*.rar
+*.bak
+*.cache
+
+### SpringBoot 备份 ###
+springboot_backup.tar.gz

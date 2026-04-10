@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}服务介绍 - 安稳科技{% endblock %}
+{% block nav_services %}active{% endblock %}
+
+{% block content %}
+<section class="page-header" style="background-image: url('{% static 'images/services-bg.jpg' %}');">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative text-center">
+        <h1 class="page-header-title">服务介绍</h1>
+        <p class="page-header-subtitle">全方位的云原生技术服务</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for svc in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-tech card-hover h-100">
+                    <div class="card-body p-4">
+                        <div class="service-icon-lg mb-3">
+                            <i class="bi {{ svc.icon_class }}"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">{{ svc.title }}</h5>
+                        <p class="card-text text-muted">{{ svc.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card card-tech mt-5 bg-gradient-primary text-white">
+            <div class="card-body p-5 text-center">
+                <h3 class="mb-3">需要定制化的技术解决方案?</h3>
+                <p class="mb-4 opacity-75">我们的技术团队可以为您量身定制最适合的云原生转型方案</p>
+                <a href="{% url 'about' %}" class="btn btn-light btn-lg">
+                    <i class="bi bi-telephone me-2"></i>联系我们
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

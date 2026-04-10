@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ activity.name }} - 活动详情{% endblock %}
+{% block nav_activities %}active{% endblock %}
+
+{% block content %}
+<section class="page-header-simple">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'activity_list' %}">活动管理</a></li>
+                <li class="breadcrumb-item active">{{ activity.name|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card card-tech">
+                    <div class="card-header-tech d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h3 class="mb-0 fw-bold">{{ activity.name }}</h3>
+                        <span class="badge bg-{{ activity.status_color }} fs-6">{{ activity.status_label }}</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- Meta Info -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <small class="text-muted"><i class="bi bi-clock me-1"></i>开始时间</small>
+                                    <div class="fw-semibold">{{ activity.start_time|date:"Y-m-d H:i" }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <small class="text-muted"><i class="bi bi-clock-history me-1"></i>结束时间</small>
+                                    <div class="fw-semibold">{{ activity.end_time|date:"Y-m-d H:i" }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="detail-item">
+                                    <small class="text-muted"><i class="bi bi-cash me-1"></i>活动经费</small>
+                                    <div class="fw-semibold text-primary">{{ activity.budget }} 元</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="detail-item">
+                                    <small class="text-muted"><i class="bi bi-geo-alt me-1"></i>活动地点</small>
+                                    <div class="fw-semibold">{{ activity.location|default:"未指定" }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="detail-item">
+                                    <small class="text-muted"><i class="bi bi-person me-1"></i>负责人</small>
+                                    <div class="fw-semibold">{{ activity.organizer|default:"未指定" }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Content -->
+                        <h5 class="fw-bold mb-3">活动内容</h5>
+                        <div style="white-space:pre-line;line-height:1.8">{{ activity.content }}</div>
+
+                        <hr>
+
+                        <!-- Timestamps -->
+                        <div class="text-muted small">
+                            <i class="bi bi-calendar-plus me-1"></i>创建于 {{ activity.created_at|date:"Y-m-d H:i" }}
+                            {% if activity.updated_at %}
+                            &nbsp;&middot;&nbsp;
+                            <i class="bi bi-pencil me-1"></i>更新于 {{ activity.updated_at|date:"Y-m-d H:i" }}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'activity_list' %}" class="btn btn-tech-outline">
+                        <i class="bi bi-arrow-left me-1"></i>返回列表
+                    </a>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'activity_update' activity.pk %}" class="btn btn-tech-primary">
+                            <i class="bi bi-pencil me-1"></i>编辑
+                        </a>
+                        <form method="post" action="{% url 'activity_delete' activity.pk %}" class="d-inline" onsubmit="return confirm('确定要删除该活动吗?')">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="bi bi-trash me-1"></i>删除
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

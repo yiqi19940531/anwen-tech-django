@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}关于我们 - 安稳科技{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="background-image: url('{% static 'images/about-bg.jpg' %}');">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative text-center">
+        <h1 class="page-header-title">关于我们</h1>
+        <p class="page-header-subtitle">了解安稳科技的使命与愿景</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Company Intro -->
+        <div class="row g-5 mb-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title mb-4">{% if info %}{{ info.name }}{% else %}安稳科技有限公司{% endif %}</h2>
+                <p class="lead text-muted">{% if info %}{{ info.intro }}{% endif %}</p>
+                <p class="text-muted">我们相信技术的力量可以改变世界。通过云原生、AIOps、FinOps等前沿技术，我们帮助企业实现数字化转型，提升业务效率和创新能力。</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="about-stat-card">
+                            <i class="bi bi-people text-primary" style="font-size:2rem"></i>
+                            <h3 class="mt-2 mb-0">200+</h3>
+                            <small class="text-muted">技术专家</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat-card">
+                            <i class="bi bi-building text-primary" style="font-size:2rem"></i>
+                            <h3 class="mt-2 mb-0">500+</h3>
+                            <small class="text-muted">服务客户</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat-card">
+                            <i class="bi bi-award text-primary" style="font-size:2rem"></i>
+                            <h3 class="mt-2 mb-0">50+</h3>
+                            <small class="text-muted">技术认证</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-stat-card">
+                            <i class="bi bi-globe text-primary" style="font-size:2rem"></i>
+                            <h3 class="mt-2 mb-0">3</h3>
+                            <small class="text-muted">城市覆盖</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Office Locations -->
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">办公地点</h2>
+            <p class="section-subtitle">覆盖全国主要城市</p>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card card-tech card-hover text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-geo-alt text-primary" style="font-size:2.5rem"></i>
+                        <h5 class="mt-3 fw-bold">广州 (总部)</h5>
+                        <p class="text-muted mb-0">天河区珠江新城<br>安稳科技大厦</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-tech card-hover text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-geo-alt text-primary" style="font-size:2.5rem"></i>
+                        <h5 class="mt-3 fw-bold">上海</h5>
+                        <p class="text-muted mb-0">浦东新区张江高科<br>创新中心</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-tech card-hover text-center h-100">
+                    <div class="card-body p-4">
+                        <i class="bi bi-geo-alt text-primary" style="font-size:2.5rem"></i>
+                        <h5 class="mt-3 fw-bold">北京</h5>
+                        <p class="text-muted mb-0">海淀区中关村<br>软件园二期</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Scope -->
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">核心业务</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-tech h-100 border-start border-primary border-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold"><i class="bi bi-cloud-arrow-up text-primary me-2"></i>云原生</h5>
+                        <p class="text-muted mb-0">容器化部署、微服务架构、服务网格、可观测性平台，帮助企业实现应用现代化转型。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-tech h-100 border-start border-primary border-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold"><i class="bi bi-cash-coin text-primary me-2"></i>FinOps</h5>
+                        <p class="text-muted mb-0">云成本可视化、资源优化、预算管理，建立高效的云财务运营体系。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-tech h-100 border-start border-primary border-3">
+                    <div class="card-body">
+                        <h5 class="fw-bold"><i class="bi bi-cpu text-primary me-2"></i>AIOps</h5>
+                        <p class="text-muted mb-0">智能告警、异常检测、根因分析、容量预测，提升IT运维效率和可靠性。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card card-tech mt-5">
+            <div class="card-body p-4 text-center">
+                <h4 class="fw-bold mb-3">联系我们</h4>
+                <div class="row g-3 justify-content-center">
+                    <div class="col-auto"><i class="bi bi-telephone me-1 text-primary"></i> 020-12345678</div>
+                    <div class="col-auto"><i class="bi bi-envelope me-1 text-primary"></i> contact@anwen-tech.com</div>
+                    <div class="col-auto"><i class="bi bi-globe me-1 text-primary"></i> www.anwen-tech.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

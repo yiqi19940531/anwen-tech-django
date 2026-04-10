@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile_user.username }} - 用户资料{% endblock %}
+
+{% block content %}
+<section class="page-header-simple">
+    <div class="container">
+        <h1 class="page-title"><i class="bi bi-person-circle me-2"></i>用户资料</h1>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card card-tech">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="avatar-circle mx-auto mb-3">
+                                <i class="bi bi-person" style="font-size:3rem"></i>
+                            </div>
+                            <h3 class="fw-bold">{{ profile_user.username }}</h3>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between py-3">
+                                <span class="text-muted"><i class="bi bi-person me-2"></i>用户名</span>
+                                <span class="fw-semibold">{{ profile_user.username }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between py-3">
+                                <span class="text-muted"><i class="bi bi-envelope me-2"></i>邮箱</span>
+                                <span class="fw-semibold">{{ profile_user.email }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between py-3">
+                                <span class="text-muted"><i class="bi bi-clock me-2"></i>注册时间</span>
+                                <span class="fw-semibold">{{ profile_user.created_at|date:"Y-m-d H:i" }}</span>
+                            </li>
+                        </ul>
+                        <div class="text-center mt-4">
+                            <a href="{% url 'home' %}" class="btn btn-tech-outline">
+                                <i class="bi bi-arrow-left me-1"></i>返回首页
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

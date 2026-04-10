@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ news.title }} - 安稳科技{% endblock %}
+{% block nav_news %}active{% endblock %}
+
+{% block content %}
+<section class="page-header-simple">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">首页</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'news_list' %}">新闻中心</a></li>
+                <li class="breadcrumb-item active">{{ news.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <article class="card card-tech">
+                    <div class="card-body p-5">
+                        <h1 class="fw-bold mb-3">{{ news.title }}</h1>
+                        <div class="mb-4">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <i class="bi bi-calendar3 me-1"></i>{{ news.date|date:"Y年m月d日" }}
+                            </span>
+                        </div>
+                        <hr>
+                        <div class="news-content mt-4" style="white-space:pre-line;line-height:1.8;">{{ news.content }}</div>
+                    </div>
+                </article>
+                <div class="mt-4">
+                    <a href="{% url 'news_list' %}" class="btn btn-tech-outline">
+                        <i class="bi bi-arrow-left me-1"></i>返回新闻列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
